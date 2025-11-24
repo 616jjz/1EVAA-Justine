@@ -3,20 +3,20 @@ package org.example;
 import java.util.ArrayList;
 import java.util.List;
 
-public class cumple_repository {
+public class Cumple_repository {
 
-    private List<cumple_agenda> LISTA = new ArrayList<>();
+    private List<Cumple_agenda> LISTA = new ArrayList<>();
 
-    public List<cumple_agenda> GetLista() {
+    public List<Cumple_agenda> GetLista() {
         return LISTA;
     }
 
-    public void AddCumple(cumple_agenda cumple) {
+    public void AddCumple(Cumple_agenda cumple) {
         LISTA.add(cumple);
     }
 
-    public cumple_agenda BuscarPorNombre(String nombre) {
-        for (cumple_agenda c : LISTA) {
+    public Cumple_agenda BuscarPorNombre(String nombre) {
+        for (Cumple_agenda c : LISTA) {
             if (c.GetNombre().equalsIgnoreCase(nombre)) {
                 return c;
             }
@@ -24,10 +24,10 @@ public class cumple_repository {
         return null;
     }
 
-    public List<cumple_agenda> BuscarPorDia(int dia) {
-        List<cumple_agenda> resultado = new ArrayList<>();
-        for (cumple_agenda c : LISTA) {
-            if (c.GetDia() == dia) {
+    public List<Cumple_agenda> BuscarPorDia(int dia) {
+        List<Cumple_agenda> resultado = new ArrayList<>();
+        for (Cumple_agenda c : LISTA) {
+            if (c.getDia() == dia) {
                 resultado.add(c);
             }
         }
@@ -35,7 +35,7 @@ public class cumple_repository {
     }
 
     public boolean EliminarPorNombre(String nombre) {
-        cumple_agenda encontrado = BuscarPorNombre(nombre);
+        Cumple_agenda encontrado = BuscarPorNombre(nombre);
         if (encontrado != null) {
             LISTA.remove(encontrado);
             return true;
